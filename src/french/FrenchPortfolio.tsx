@@ -21,61 +21,60 @@ type Section = {
   videos: readonly Video[]
 }
 
-// Placeholder copy throughout — replace with the real descriptions and links.
 const SECTIONS: readonly Section[] = [
   {
     id: 'vlogs',
     eyebrow: 'Vlogs du cours',
     title: 'Mes',
     accent: 'vlogs',
-    intro: 'Trois vlogs en français, réalisés au fil du semestre.',
+    intro: 'Je parle de qui je suis, de ce que je fais en dehors des cours, et d’une recette que je cuisine.',
     videos: [
       {
         title: 'Je me présente',
-        description: 'Vlog #1 : je me présente en français.',
+        description: 'Je dis qui je suis, où j’habite, et pourquoi j’ai choisi le français.',
         youtube: 'https://youtu.be/IoZoWLJy2Sg',
       },
       {
         title: 'Mon temps libre',
-        description: 'Vlog #2 : mon temps libre.',
+        description: 'La photo, la pâtisserie, le bois et la guitare : voilà ce que je fais de mon temps libre.',
         youtube: 'https://youtu.be/7uI9XN99Gc4',
       },
       {
         title: 'Recette',
-        description: 'Vlog #3 : une recette racontée en français.',
+        description: 'Je cuisine une recette et je l’explique en français, du début à la fin.',
         youtube: 'https://youtu.be/ul3xaNwPJLQ',
       },
     ],
   },
   {
     id: 'french-on-my-own',
-    eyebrow: 'French on My Own',
+    eyebrow: 'Le français par moi-même',
     title: 'Le français',
     accent: 'par moi-même',
-    intro: 'Deux vlogs sur des activités en français que j’ai faites par moi-même.',
+    intro: 'Deux sorties que j’ai faites tout seul, en français.',
     videos: [
       {
         title: 'Sucre, boulangerie française',
-        description: 'French on My Own #1 : une visite à la boulangerie française Sucre.',
+        description: 'Je visite Sucre, une boulangerie française, et je parle de ce que je vois et de ce que je goûte.',
         youtube: 'https://youtu.be/6pO10DIB4Y4',
       },
       {
         title: 'Total Wine et la vinification',
-        description: 'French on My Own #2 : une visite à Total Wine, autour du vin et de sa fabrication.',
+        description: 'J’apprends comment on fait le vin, depuis les vignes jusqu’à la bouteille.',
         youtube: 'https://youtu.be/N4Vhwe95D3w',
       },
     ],
   },
   {
     id: 'reflect-and-teach',
-    eyebrow: 'Reflect & Teach',
+    eyebrow: 'Réfléchir et enseigner',
     title: 'Réfléchir et',
     accent: 'enseigner',
-    intro: 'Une de mes vidéos Reflect & Teach.',
+    intro: 'Je reviens sur le semestre et j’essaie d’expliquer ce que j’ai compris.',
     videos: [
       {
-        title: 'Reflect and Teach #1',
-        description: 'Une de mes vidéos Reflect & Teach.',
+        title: 'Réfléchir et enseigner',
+        description: 'Je repense à ce que j’ai appris, et je l’explique comme si je l’enseignais.',
         youtube: 'https://youtu.be/Mkm54jxxfjY',
       },
     ],
@@ -295,13 +294,7 @@ function VideoFrame({ title, youtube }: { title: string; youtube?: string }) {
   const frame = 'aspect-video w-full overflow-hidden rounded-md bg-bark'
   const id = youtube ? youtubeId(youtube) : null
   if (!id) {
-    return (
-      <div className={`${frame} flex items-center justify-center`}>
-        <span className="text-[0.65rem] tracking-[0.28em] text-cream/50 uppercase">
-          Vidéo à venir
-        </span>
-      </div>
-    )
+    return <div className={frame} />
   }
   return (
     <iframe
@@ -342,10 +335,9 @@ export default function FrenchPortfolio() {
             </div>
           </div>
           <p className="mt-8 max-w-2xl text-base leading-8 text-cream/80">
-            Je m’appelle Brandon Guergo. Je suis développeur en Floride, et cet automne
-            j’apprends le français pour la première fois à l’Université de Floride. Ici,
-            je rassemble mes vlogs, ce que j’ai fait en français par moi-même, et ma
-            réflexion sur ce semestre.
+            Je m’appelle Brandon Guergo. J’habite en Floride et je suis développeur. Avant
+            cet automne, je ne parlais pas français. Je l’étudie à l’Université de Floride
+            parce que j’aime la culture, la cuisine et l’histoire de la France.
           </p>
 
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
@@ -382,7 +374,7 @@ export default function FrenchPortfolio() {
             mark={<FleurDeLis className="h-4 w-auto" />}
           />
           <p className="mt-6 max-w-3xl text-base leading-8 text-soil">
-            La visite autour du vin : les vignes, la récolte, le chai, et le verre.
+            J’ai suivi le vin depuis les vignes jusqu’au verre. Voici ce que j’ai vu.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {VENDANGE.map((photo) => (
