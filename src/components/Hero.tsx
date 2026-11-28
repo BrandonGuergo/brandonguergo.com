@@ -4,14 +4,16 @@ import PlantScene from './PlantScene'
 const META = [
   { label: 'Based in', value: 'Florida, USA' },
   { label: 'Building', value: 'AI integrated web-apps' },
-  { label: 'Photographing', value: 'Landscape & wildlife' },
 ] as const
 
 const INDEX = [
-  
-  { href: '#programming', num: '01', label: 'Projects' },
-  { href: '#photography', num: '02', label: 'Photography' },
-  { href: '#about', num: '03', label: 'About' },
+  { href: '#programming', num: '01', label: 'Software Projects' },
+  { href: '#about', num: '02', label: 'About' },
+] as const
+
+const SIGNALS = [
+  { label: 'Focus', value: 'Languages & structures' },
+  { label: 'Surface', value: 'Web · iOS' },
 ] as const
 
 export default function Hero() {
@@ -51,7 +53,7 @@ export default function Hero() {
             <div data-quiet className="w-fit max-w-full">
               <p className="mb-6 flex items-center gap-3 text-[0.7rem] tracking-[0.32em] text-sage-light uppercase">
                 <span className="block h-px w-8 bg-sage" />
-                Developer &amp; Photographer
+                Developer
               </p>
 
               <h1 className="font-serif text-[clamp(3.5rem,11vw,7.5rem)] leading-[0.86] font-medium tracking-tight text-parchment">
@@ -61,8 +63,7 @@ export default function Hero() {
               </h1>
 
               <p className="mt-7 max-w-md text-lg leading-8 tracking-wide text-cream/75">
-                I build programming languages and data structures from scratch, and keep
-                a camera within reach for everything else.
+                I build programming languages and data structures from scratch.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">
@@ -72,29 +73,39 @@ export default function Hero() {
                 >
                   View Projects
                 </a>
-                <a
-                  href="#photography"
-                  className="rounded-sm border border-cream/25 bg-cream/5 px-6 py-3 text-xs font-semibold tracking-[0.2em] text-cream uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-sage-light hover:bg-cream/10 hover:text-sage-light motion-reduce:hover:translate-y-0"
-                >
-                  See Photos
-                </a>
               </div>
             </div>
           </div>
 
-          {/* Section index — doubles as secondary navigation and as ballast on
-              the right, so the hero is not one column floating in dead space. */}
+          {/* Instrument panel. Same job as the old index — navigation and
+              ballast — drawn as a readout so the software side of the page
+              has a voice of its own beside the field. */}
           <nav
             aria-label="Page sections"
-            className="animate-fadeInUp opacity-0 lg:col-span-4"
+            data-quiet
+            className="animate-fadeInUp relative border border-cream/15 bg-[#07140d]/72 p-5 opacity-0 shadow-[0_0_40px_rgba(61,138,99,0.08)] lg:col-span-4"
             style={{ animationDelay: '0.16s' }}
           >
-            <ul data-quiet className="divide-y divide-cream/12">
+            <span className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t border-l border-sage-light/70" />
+            <span className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t border-r border-sage-light/70" />
+            <span className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b border-l border-sage-light/70" />
+            <span className="pointer-events-none absolute right-0 bottom-0 h-3 w-3 border-r border-b border-sage-light/70" />
+
+            <div className="flex items-center justify-between font-mono text-[0.62rem] tracking-[0.28em] text-sage-light uppercase">
+              <span>System</span>
+              <span className="flex items-center gap-2 text-cream/70">
+                <span className="size-1.5 rounded-full bg-emerald-pop shadow-[0_0_8px_rgba(61,138,99,0.9)]" />
+                Ready
+                <span className="hud-caret text-emerald-pop">▍</span>
+              </span>
+            </div>
+
+            <ul className="mt-4 divide-y divide-cream/12 border-y border-cream/12">
               {INDEX.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="group flex items-baseline gap-4 py-3 text-sm tracking-[0.18em] text-cream/70 uppercase transition-colors hover:text-parchment lg:py-3.5"
+                    className="group flex items-baseline gap-4 py-3 text-sm tracking-[0.18em] text-cream/70 uppercase transition-colors hover:text-parchment"
                   >
                     <span className="font-mono text-[0.65rem] text-emerald-pop/80">{item.num}</span>
                     {item.label}
@@ -105,6 +116,15 @@ export default function Hero() {
                 </li>
               ))}
             </ul>
+
+            <dl className="mt-4 space-y-2 font-mono text-[0.65rem] tracking-[0.14em] text-cream/45 uppercase">
+              {SIGNALS.map((signal) => (
+                <div key={signal.label} className="flex items-baseline justify-between gap-4">
+                  <dt>{signal.label}</dt>
+                  <dd className="text-right text-cream/80">{signal.value}</dd>
+                </div>
+              ))}
+            </dl>
           </nav>
         </div>
       </div>
@@ -116,7 +136,7 @@ export default function Hero() {
         className="animate-fadeInUp relative border-t border-cream/10 opacity-0"
         style={{ animationDelay: '0.3s' }}
       >
-        <dl className="mx-auto grid w-full max-w-7xl grid-cols-1 divide-y divide-cream/12 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-8">
+        <dl className="mx-auto grid w-full max-w-7xl grid-cols-1 divide-y divide-cream/12 px-6 sm:grid-cols-2 sm:divide-x sm:divide-y-0 md:px-8">
           {META.map((item) => (
             <div key={item.label} className="py-3 sm:px-6 sm:py-4 sm:first:pl-0 sm:last:pr-0">
               <dt className="text-[0.6rem] tracking-[0.28em] text-cream/35 uppercase">
