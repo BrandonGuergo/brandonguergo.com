@@ -31,11 +31,13 @@ const SECTIONS: readonly Section[] = [
     videos: [
       {
         title: 'Je me présente',
-        description: 'Une ou deux phrases sur ce vlog.',
+        description: 'Vlog #1 : je me présente en français.',
+        youtube: 'https://youtu.be/IoZoWLJy2Sg',
       },
       {
         title: 'Mon temps libre',
-        description: 'Une ou deux phrases sur ce vlog.',
+        description: 'Vlog #2 : mon temps libre.',
+        youtube: 'https://youtu.be/7uI9XN99Gc4',
       },
       {
         title: 'Recette',
@@ -71,8 +73,9 @@ const SECTIONS: readonly Section[] = [
     intro: 'Une de mes vidéos Reflect & Teach.',
     videos: [
       {
-        title: 'Titre de la vidéo',
-        description: 'Le sujet de la vidéo et ce qu’elle enseigne.',
+        title: 'Reflect and Teach #1',
+        description: 'Une de mes vidéos Reflect & Teach.',
+        youtube: 'https://youtu.be/Mkm54jxxfjY',
       },
     ],
   },
@@ -83,7 +86,46 @@ const NAV = [
   { href: '#reflection', label: 'Réflexion finale' },
 ]
 
-const SECTION_CLASS = 'mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-20'
+const SECTION_CLASS = 'mx-auto max-w-6xl px-6 pt-14 pb-6 md:px-8 md:pt-16 md:pb-8'
+
+const FLAG_COLS = 15
+const FLAG_ROWS = 11
+
+/** Blue, white, red, as vertical bands of pixels. */
+function flagColor(column: number): string {
+  if (column < 5) return '#0055A4'
+  if (column < 10) return '#f7f4ee'
+  return '#EF4135'
+}
+
+function PixelFlag() {
+  return (
+    <div className="mt-1 flex shrink-0 items-start" role="img" aria-label="Drapeau français">
+      <span className="relative h-[82px] w-1 bg-linear-to-b from-[#e6d3ae] to-[#8c734c]">
+        <span className="absolute -top-1.5 -left-[3px] size-2.5 bg-[#e6b23c] shadow-[0_0_0_1px_#8a6a22]" />
+      </span>
+      <span className="mt-0.5 flex drop-shadow-[0_8px_10px_rgba(0,0,0,0.35)]">
+        {Array.from({ length: FLAG_COLS }, (_, column) => (
+          <span
+            key={column}
+            className="pixel-flag-col"
+            style={{
+              animationDelay: `${column * 55}ms`,
+              // Hoist side travels at 3/4 amplitude; the fly keeps the full wave.
+              ['--wave' as string]: `${(-3 - column * 0.55) * (0.75 + (0.25 * column) / (FLAG_COLS - 1))}px`,
+              // No sideways shear on the blue stripe. The ripple starts after the pole.
+              ['--skew' as string]: `${column < 5 ? 0 : (-7 * (column - 4)) / (FLAG_COLS - 5)}deg`,
+            }}
+          >
+            {Array.from({ length: FLAG_ROWS }, (_, row) => (
+              <i key={row} style={{ background: flagColor(column) }} />
+            ))}
+          </span>
+        ))}
+      </span>
+    </div>
+  )
+}
 
 /** Pulls the video id out of any of the usual YouTube link shapes. */
 function youtubeId(url: string): string | null {
@@ -128,13 +170,16 @@ export default function FrenchPortfolio() {
           </span>
         </nav>
 
-        <div className="mx-auto max-w-6xl px-6 pt-12 pb-14 md:px-8 md:pt-20 md:pb-20">
+        <div className="mx-auto max-w-6xl px-6 pt-12 pb-8 md:px-8 md:pt-16 md:pb-10">
           <p className="text-[0.65rem] tracking-[0.3em] text-sage-light uppercase">
             Université de Floride · Automne 2026
           </p>
-          <h1 className="mt-4 font-serif text-5xl leading-none font-medium tracking-tight md:text-7xl">
-            Portfolio de <span className="text-emerald-pop italic">français</span>
-          </h1>
+          <div className="mt-4 flex items-start justify-between gap-6">
+            <h1 className="min-w-0 font-serif text-5xl leading-none font-medium tracking-tight md:text-7xl">
+              Portfolio de <span className="text-emerald-pop italic">français</span>
+            </h1>
+            <PixelFlag />
+          </div>
           <p className="mt-8 max-w-2xl text-base leading-8 text-cream/80">
             Présentez-vous ici : qui vous êtes, votre cours de français, et ce que ce
             portfolio rassemble — les vlogs, les activités en dehors du cours, et vos
@@ -205,10 +250,23 @@ export default function FrenchPortfolio() {
           />
           <div className="mt-8 max-w-3xl space-y-5 text-base leading-8 text-soil">
             <p>
-              Votre réflexion finale, selon les consignes du devoir ePortfolio sur Canvas :
-              vos progrès en français, ce qui a été difficile, ce qui vous a surpris.
+              I had a great time in this course. It was a little difficult at first having never studied French in my life, 
+              especially due to the distance, but I am glad I made the choice to learn French. I had struggled in choosing 
+              between Spanish, German and French, but ultimately ended up choosing French. The history, art, culture, cuisine, 
+              gastronomy, aesthetics, and refinment of France are truly remarkable and wonders of the world in my opinion.
             </p>
-            <p>Ajoutez autant de paragraphes que nécessaire.</p>
+            <p>
+              I have learned a lot about French culture, as well as its history and various people of magnitude, and I
+              hope to remain a lifelong learner of this language and am satisfied with it, feeling no desire to learn 
+              a third or fourth language now. I look forward to French 2 with what I learned and believe I will perform
+              better than I did in French 1 now that I know roughly what to expect.</p>
+              <p>French culture is greatly ingrained in America, and I never noticed how much of American culture stems
+              from the French; I now have a greater awareness of the fact. The language itself is very meaningful to me
+              and I hope for the continued preservation of the culture and people. I hope to be a lifelong learner of French
+              and enjoy a visit one day for the gastronomy and wine</p>
+              <p>Merci à tous! Et bien sûr à vous, Professeur!</p>
+              <p>Brandon Guergo</p>
+              <p>November 28, 2026</p>
           </div>
         </section>
       </main>

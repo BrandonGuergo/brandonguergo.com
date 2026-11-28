@@ -217,6 +217,32 @@
       transform: translateX(120%);
     }
   }
+
+  /* Each stripe of the French flag is a column of pixels. Staggering the
+     delay turns the shared bob into a wave that travels toward the fly. */
+  .pixel-flag-col {
+    display: flex;
+    flex-direction: column;
+    transform-origin: left center;
+    animation: french-flag-wave 2.4s ease-in-out infinite;
+  }
+
+  .pixel-flag-col i {
+    display: block;
+    width: 5px;
+    height: 5px;
+  }
+
+  @keyframes french-flag-wave {
+    0%,
+    100% {
+      transform: translateY(0) skewX(0deg);
+    }
+    50% {
+      transform: translateY(var(--wave, -6px)) skewX(var(--skew, 0deg));
+    }
+  }
+
 }
 
 /* Reduced motion.
