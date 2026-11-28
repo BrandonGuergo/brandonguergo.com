@@ -39,7 +39,8 @@ export default function SectionHeading({
           {eyebrow}
         </p>
         <h2 className="font-serif text-4xl leading-none font-medium tracking-tight text-bark md:text-5xl">
-          {title} <span className={`italic ${accentClass}`}>{accent}</span>
+          {title}
+          {accent ? <span className={`italic ${accentClass}`}> {accent}</span> : null}
         </h2>
       </div>
       <span

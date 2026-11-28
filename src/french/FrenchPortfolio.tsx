@@ -213,9 +213,9 @@ function VideoShelf() {
   return (
     <section id="videos" className={SECTION_CLASS}>
       <SectionHeading
-        eyebrow="Vidéos"
-        title="Ce semestre"
-        accent="en images"
+        eyebrow=""
+        title="Vidéos"
+        accent=""
         index="01"
         eyebrowClass="text-[#0055A4]"
         accentClass="text-[#C8102E]"
