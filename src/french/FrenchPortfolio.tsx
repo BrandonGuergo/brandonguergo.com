@@ -258,7 +258,7 @@ export default function FrenchPortfolio() {
               I had a great time in this course. It was a little difficult at first having never studied French in my life, 
               especially due to the distance, but I am glad I made the choice to learn French. I had struggled in choosing 
               between Spanish, German and French, but ultimately ended up choosing French. The history, art, culture, cuisine, 
-              gastronomy, aesthetics, and refinment of France are truly remarkable and wonders of the world in my opinion.
+              gastronomy, aesthetics, and refinement of France are truly remarkable and wonders of the world in my opinion.
             </p>
             <p>
               I have learned a lot about French culture, as well as its history and various people of magnitude, and I
