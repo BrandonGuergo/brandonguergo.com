@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import SectionHeading from '../components/SectionHeading'
 
 type Video = {
@@ -50,7 +51,7 @@ const SECTIONS: readonly Section[] = [
     id: 'french-on-my-own',
     eyebrow: 'French on My Own',
     title: 'Le français',
-    accent: 'en dehors du cours',
+    accent: 'par moi-même',
     intro: 'Deux vlogs sur des activités en français que j’ai faites par moi-même.',
     videos: [
       {
@@ -81,8 +82,78 @@ const SECTIONS: readonly Section[] = [
   },
 ]
 
+const VENDANGE = [
+  {
+    src: '/french/vendange/vignes.jpg',
+    caption: 'Les vignes',
+    alt: 'Rows of grapevines on a dry hillside, with forested mountains behind them under a clear blue sky',
+    className: 'col-span-2 aspect-[16/10]',
+  },
+  {
+    src: '/french/vendange/chai.jpg',
+    caption: 'Le chai',
+    alt: 'A barrel cellar under a stone arch, with rows of oak barrels leading to a canvas tent',
+    className: 'col-span-2 aspect-[4/5] md:row-span-2 md:aspect-auto',
+  },
+  {
+    src: '/french/vendange/raisin-blanc.jpg',
+    caption: 'Raisin blanc',
+    alt: 'Bins of green grapes sitting between stainless steel tanks in a winery',
+    className: 'aspect-square',
+  },
+  {
+    src: '/french/vendange/fourche.jpg',
+    caption: 'La fourche',
+    alt: 'Two white harvest forks resting in a bin of dark grapes',
+    className: 'aspect-square',
+  },
+  {
+    src: '/french/vendange/route.jpg',
+    caption: 'La route',
+    alt: 'A vineyard beside a cracked road, with hills and a farmhouse in the distance',
+    className: 'col-span-2 aspect-[16/9]',
+  },
+  {
+    src: '/french/vendange/benne.jpg',
+    caption: 'La benne',
+    alt: 'A metal hopper tipped full of dark grapes, with a harvest fork leaning against it',
+    className: 'aspect-[4/5]',
+  },
+  {
+    src: '/french/vendange/egrappoir.jpg',
+    caption: "L'égrappoir",
+    alt: 'A blue and steel Bucher destemmer on a wheeled frame in an open winery shed',
+    className: 'aspect-[4/5]',
+  },
+  {
+    src: '/french/vendange/cuve.jpg',
+    caption: 'Le tonneau',
+    alt: 'An open wooden vat packed with crushed dark grapes',
+    className: 'aspect-square',
+  },
+  {
+    src: '/french/vendange/cuves.jpg',
+    caption: 'Les cuves',
+    alt: 'A row of tall stainless steel fermentation tanks inside a winery',
+    className: 'aspect-square',
+  },
+  {
+    src: '/french/vendange/bouteilles.jpg',
+    caption: 'La mise en bouteille',
+    alt: 'Dark wine bottles standing on a white table while one is filled by hand',
+    className: 'aspect-[4/5]',
+  },
+  {
+    src: '/french/vendange/verre.jpg',
+    caption: 'Le vin blanc',
+    alt: 'Two glasses of white wine on a white table beside a lit candle and a glass vase',
+    className: 'aspect-[4/5]',
+  },
+] as const
+
 const NAV = [
-  ...SECTIONS.map((s) => ({ href: `#${s.id}`, label: s.eyebrow })),
+  { href: '#videos', label: 'Vidéos' },
+  { href: '#vendange', label: 'La vendange' },
   { href: '#reflection', label: 'Réflexion finale' },
 ]
 
@@ -91,7 +162,16 @@ const SECTION_CLASS = 'mx-auto max-w-6xl px-6 pt-14 pb-6 md:px-8 md:pt-16 md:pb-
 const FLAG_COLS = 15
 const FLAG_ROWS = 11
 
-/** Blue, white, red, as vertical bands of pixels. */
+function FleurDeLis({ className }: { className?: string }) {
+  return (
+    <svg viewBox="-3 -2 116 124" className={className} aria-hidden="true">
+      <g fill="#F5C400" stroke="#111" strokeWidth="3.2" strokeLinejoin="round">
+        <path d="M19.922 49.534c-8.686-.001-18.22 4.902-18.188 15.875.189 12.536 11.38 18.403 20.49 9.446-3.374.004-4.97-1.899-4.99-5.104-.021-3.012 2.543-7.459 7.156-7.438 9.041.042 17.717 8.839 17.688 18.595-.014 4.859-1.021 11.484-6.688 11.594-2.69.053-6.705-.865-8.688-4.094-2.4 6.855 2.143 11.535 8.375 11.469 8.291-.089 13.7-8.915 13.781-19C48.983 65.43 34.158 49.536 19.922 49.534zM90.078 49.534c8.686-.001 18.219 4.902 18.188 15.875-.189 12.536-11.379 18.403-20.49 9.446 3.375.004 4.97-1.899 4.99-5.104.021-3.012-2.543-7.459-7.156-7.438-9.041.042-17.717 8.839-17.688 18.595.014 4.859 1.021 11.484 6.688 11.594 2.69.053 6.705-.865 8.688-4.094 2.399 6.855-2.142 11.535-8.375 11.469-8.291-.089-13.7-8.915-13.78-19C61.016 65.43 75.842 49.536 90.078 49.534zM55 2.322c-8.203 6.593-19.383 17.207-19.293 26.33.18 18.188 15.229 36.926 15.084 48.285-.175 13.875-3.994 24.014-12.546 24.067 8.552 4.646 8.552 4.646 16.755 16.673 7.54-12.027 7.54-12.027 16.393-16.31-8.853-.421-12.244-10.522-12.365-24.612C58.93 65.419 74.432 46.84 74.293 28.652 74.223 19.512 62.54 8.839 55 2.322z" />
+        <path d="M40.065 78.05c-3.188-.183-3.554 5.269 0 5.272 15.185-.088 15.185-.079 29.7 0 3.816.098 3.371-5.455 0-5.272-14.515-.183-14.515-.183-29.7 0z" />
+      </g>
+    </svg>
+  )
+}
 function flagColor(column: number): string {
   if (column < 5) return '#0055A4'
   if (column < 10) return '#f7f4ee'
@@ -124,6 +204,84 @@ function PixelFlag() {
         ))}
       </span>
     </div>
+  )
+}
+
+function VideoShelf() {
+  const [activeId, setActiveId] = useState(SECTIONS[0].id)
+  const section = SECTIONS.find((item) => item.id === activeId) ?? SECTIONS[0]
+
+  return (
+    <section id="videos" className={SECTION_CLASS}>
+      <SectionHeading
+        eyebrow="Vidéos"
+        title="Ce semestre"
+        accent="en images"
+        index="01"
+        eyebrowClass="text-[#0055A4]"
+        accentClass="text-[#C8102E]"
+        mark={<FleurDeLis className="h-4 w-auto" />}
+      />
+      <div
+        role="tablist"
+        aria-label="Séries de vidéos"
+        className="mt-8 flex flex-wrap gap-2"
+      >
+        {SECTIONS.map((item) => {
+          const selected = item.id === section.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              id={`tab-${item.id}`}
+              aria-selected={selected}
+              aria-controls="video-panel"
+              onClick={() => setActiveId(item.id)}
+              className={`rounded-full border px-4 py-2 font-serif text-lg leading-none transition duration-300 ${
+                selected
+                  ? 'border-[#0a1733] bg-[#0a1733] text-parchment'
+                  : 'border-soil/15 bg-card text-soil hover:border-soil/40'
+              }`}
+            >
+              {item.title} {item.accent}
+            </button>
+          )
+        })}
+      </div>
+
+      <div
+        key={section.id}
+        id="video-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${section.id}`}
+        className="video-set"
+      >
+        <p className="mt-6 max-w-3xl text-base leading-8 text-soil">{section.intro}</p>
+        <ul className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {section.videos.map((item) => (
+            <li
+              key={item.title}
+              className="flex flex-col rounded-lg border border-soil/12 bg-card p-4"
+            >
+              <VideoFrame title={item.title} youtube={item.youtube} />
+              <h3 className="mt-4 px-1 font-serif text-2xl leading-tight text-bark">{item.title}</h3>
+              <p className="mt-2 flex-1 px-1 text-sm leading-7 text-soil">{item.description}</p>
+              {item.youtube && (
+                <a
+                  href={item.youtube}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 px-1 pb-1 text-sm tracking-wide text-[#0055A4] transition-colors hover:text-[#C8102E]"
+                >
+                  Voir sur YouTube ↗
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   )
 }
 
@@ -178,12 +336,16 @@ export default function FrenchPortfolio() {
             <h1 className="min-w-0 font-serif text-5xl leading-none font-medium tracking-tight md:text-7xl">
               Portfolio de <span className="text-[#f0b4ae] italic">français</span>
             </h1>
-            <PixelFlag />
+            <div className="flex shrink-0 items-start gap-4">
+              <FleurDeLis className="mt-2 hidden h-12 w-auto sm:block" />
+              <PixelFlag />
+            </div>
           </div>
           <p className="mt-8 max-w-2xl text-base leading-8 text-cream/80">
-            Présentez-vous ici : qui vous êtes, votre cours de français, et ce que ce
-            portfolio rassemble — les vlogs, les activités en dehors du cours, et vos
-            réflexions sur ce semestre.
+            Je m’appelle Brandon Guergo. Je suis développeur en Floride, et cet automne
+            j’apprends le français pour la première fois à l’Université de Floride. Ici,
+            je rassemble mes vlogs, ce que j’ai fait en français par moi-même, et ma
+            réflexion sur ce semestre.
           </p>
 
           <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
@@ -207,51 +369,50 @@ export default function FrenchPortfolio() {
       </header>
 
       <main className="flex-1">
-        {SECTIONS.map((section, sIdx) => (
-          <section key={section.id} id={section.id} className={SECTION_CLASS}>
-            <SectionHeading
-              eyebrow={section.eyebrow}
-              title={section.title}
-              accent={section.accent}
-              index={String(sIdx + 1).padStart(2, '0')}
-            />
-            <p className="mt-6 max-w-3xl text-base leading-8 text-soil">{section.intro}</p>
+        <VideoShelf />
 
-            <ul className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {section.videos.map((item, idx) => (
-                <li
-                  key={idx}
-                  className="flex flex-col rounded-lg border border-soil/12 bg-card p-4"
-                >
-                  <VideoFrame title={item.title} youtube={item.youtube} />
-                  <h3 className="mt-4 px-1 font-serif text-2xl leading-tight text-bark">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 flex-1 px-1 text-sm leading-7 text-soil">
-                    {item.description}
-                  </p>
-                  {item.youtube && (
-                    <a
-                      href={item.youtube}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 px-1 pb-1 text-sm tracking-wide text-emerald transition-colors hover:text-emerald-pop"
-                    >
-                      Voir sur YouTube ↗
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        <section id="vendange" className={SECTION_CLASS}>
+          <SectionHeading
+            eyebrow="La vendange"
+            title="Du raisin"
+            accent="au verre"
+            index="02"
+            eyebrowClass="text-[#0055A4]"
+            accentClass="text-[#C8102E]"
+            mark={<FleurDeLis className="h-4 w-auto" />}
+          />
+          <p className="mt-6 max-w-3xl text-base leading-8 text-soil">
+            La visite autour du vin : les vignes, la récolte, le chai, et le verre.
+          </p>
+          <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {VENDANGE.map((photo) => (
+              <li key={photo.src} className={`relative ${photo.className}`}>
+                <figure className="group absolute inset-0 overflow-hidden rounded-md bg-bark">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 via-black/35 to-transparent px-3 pt-12 pb-3 font-serif text-lg leading-none text-cream">
+                    {photo.caption}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section id="reflection" className={SECTION_CLASS}>
           <SectionHeading
             eyebrow="Réflexion finale"
             title="Ce que"
             accent="j’ai appris"
-            index={String(SECTIONS.length + 1).padStart(2, '0')}
+            index="03"
+            eyebrowClass="text-[#0055A4]"
+            accentClass="text-[#C8102E]"
+            mark={<FleurDeLis className="h-4 w-auto" />}
           />
           <div className="mt-8 max-w-3xl space-y-5 text-base leading-8 text-soil">
             <p>
@@ -276,9 +437,14 @@ export default function FrenchPortfolio() {
         </section>
       </main>
 
-      <footer className="bg-[#3b2a1f] text-cream">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-[0.7rem] tracking-[0.2em] text-cream/35 uppercase sm:flex-row sm:items-center sm:justify-between md:px-8">
-          <p>&copy; 2026 Brandon Guergo</p>
+      <footer className="bg-[#0a1733] text-cream">
+        <div className="flex h-1" aria-hidden="true">
+          <span className="flex-1 bg-[#0055A4]" />
+          <span className="flex-1 bg-[#f7f4ee]" />
+          <span className="flex-1 bg-[#EF4135]" />
+        </div>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-8 text-[0.7rem] tracking-[0.2em] text-cream/60 uppercase sm:flex-row sm:items-center sm:justify-between md:px-8">
+          <p className="flex items-center gap-3">&copy; 2026 Brandon Guergo <FleurDeLis className="h-4 w-auto" /></p>
           <div className="flex gap-8">
             <a href="#top" className="transition-colors hover:text-parchment">
               Haut de page ↑
