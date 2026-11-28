@@ -160,7 +160,7 @@ function VideoFrame({ title, youtube }: { title: string; youtube?: string }) {
 export default function FrenchPortfolio() {
   return (
     <div id="top" className="flex min-h-screen flex-col bg-parchment text-ink">
-      <header className="bg-linear-to-br from-[#171208] via-[#16281c] to-[#0b1a11] text-parchment">
+      <header className="bg-linear-to-br from-[#0a1733] via-[#12151c] to-[#2a1418] text-parchment">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
           <a href="/" className="font-serif text-xl font-semibold tracking-wider">
             Brandon Guergo
@@ -171,12 +171,12 @@ export default function FrenchPortfolio() {
         </nav>
 
         <div className="mx-auto max-w-6xl px-6 pt-12 pb-8 md:px-8 md:pt-16 md:pb-10">
-          <p className="text-[0.65rem] tracking-[0.3em] text-sage-light uppercase">
+          <p className="text-[0.65rem] tracking-[0.3em] text-[#d5deea] uppercase">
             Université de Floride · Automne 2026
           </p>
           <div className="mt-4 flex items-start justify-between gap-6">
             <h1 className="min-w-0 font-serif text-5xl leading-none font-medium tracking-tight md:text-7xl">
-              Portfolio de <span className="text-emerald-pop italic">français</span>
+              Portfolio de <span className="text-[#f0b4ae] italic">français</span>
             </h1>
             <PixelFlag />
           </div>
@@ -198,6 +198,11 @@ export default function FrenchPortfolio() {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="flex h-1" aria-hidden="true">
+          <span className="flex-1 bg-[#0055A4]" />
+          <span className="flex-1 bg-[#f7f4ee]" />
+          <span className="flex-1 bg-[#EF4135]" />
         </div>
       </header>
 
