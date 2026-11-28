@@ -39,7 +39,8 @@ const SECTIONS: readonly Section[] = [
       },
       {
         title: 'Recette',
-        description: 'Une ou deux phrases sur ce vlog.',
+        description: 'Vlog #3 : une recette racontée en français.',
+        youtube: 'https://youtu.be/ul3xaNwPJLQ',
       },
     ],
   },
@@ -51,12 +52,14 @@ const SECTIONS: readonly Section[] = [
     intro: 'Deux vlogs sur des activités en français que j’ai faites par moi-même.',
     videos: [
       {
-        title: 'Titre du vlog',
-        description: 'L’activité, où elle a eu lieu, et ce que j’en ai retenu.',
+        title: 'Sucre, boulangerie française',
+        description: 'French on My Own #1 : une visite à la boulangerie française Sucre.',
+        youtube: 'https://youtu.be/6pO10DIB4Y4',
       },
       {
-        title: 'Titre du vlog',
-        description: 'L’activité, où elle a eu lieu, et ce que j’en ai retenu.',
+        title: 'Total Wine et la vinification',
+        description: 'French on My Own #2 : une visite à Total Wine, autour du vin et de sa fabrication.',
+        youtube: 'https://youtu.be/N4Vhwe95D3w',
       },
     ],
   },
